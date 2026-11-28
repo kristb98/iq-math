@@ -1035,8 +1035,10 @@ function drawManhattanGrid(canvas, ax, ay, bx, by, showPath) {
     ctx.fillStyle = '#86efac';
     ctx.font = 'bold 10px Consolas, monospace';
     for (let i = 0; i < cells; i++) {
+        // x-axis: 0..9 along the bottom, left to right.
         ctx.fillText(i, i * cell + 3, canvas.height - 5);
-        ctx.fillText(i, 3, i * cell + 12);
+        // y-axis: numbers grow upward, so the top row shows 9 and the bottom row shows 0.
+        ctx.fillText(cells - 1 - i, 3, i * cell + 12);
     }
 
     const px = (v) => v * cell + cell / 2;
