@@ -2594,3 +2594,21 @@ function initCalcBox() {
         input.focus();
     });
 }
+
+/* Museum badge — adds the portfolio favicon button at the top of every page */
+(function () {
+    var badge = document.createElement('a');
+    badge.className = 'museum-btn';
+    badge.href = 'https://krist-web-museum.vercel.app/';
+    badge.title = 'Krist — Web Museum';
+    badge.setAttribute('aria-label', "Back to Krist's web museum");
+    badge.innerHTML = '<img src="favicon.svg" alt="" width="22" height="22">';
+
+    var nav = document.querySelector('.navbar');
+    if (nav) {
+        nav.insertBefore(badge, nav.firstChild);
+    } else if (document.body) {
+        badge.classList.add('museum-btn--fixed');
+        document.body.appendChild(badge);
+    }
+})();

@@ -3183,3 +3183,43 @@ code {
         height: 46px;
     }
 }
+
+/* Museum badge — links back to the portfolio */
+.museum-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    margin-right: 0.75rem;
+    background: #131110;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.museum-btn:hover,
+.museum-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.museum-btn img {
+    width: 22px;
+    height: 22px;
+    display: block;
+    border-radius: 5px;
+}
+
+/* Pages without a navbar: pin the badge to the top edge */
+.museum-btn--fixed {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    width: 42px;
+    height: 42px;
+    margin-right: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
