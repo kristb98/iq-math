@@ -1,10 +1,13 @@
 /* IQ Math — French translation button.
- * Adds a floating button on every page. Clicking it sets the Google
- * Translate cookie and reloads, so the page opens in French; clicking
- * again removes the cookie and returns to English.
+ * Adds a floating button on every page.
+ * To French:  drive the Google Translate combo box to 'fr'.
+ * To English: expire the translation cookie and reload.
+ * The button label self-corrects from the real combo state.
  */
 (function () {
     'use strict';
+
+    var isFrench = false;
 
     /* ---------- styles ---------- */
     var style = document.createElement('style');
@@ -22,12 +25,12 @@
         'body{top:0 !important;}';
     document.head.appendChild(style);
 
-    /* ---------- current language from the translation cookie ---------- */
+    /* ---------- initial guess from the translation cookie ---------- */
     function readGoogTrans() {
         var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
         return match ? decodeURIComponent(match[1]) : '';
     }
-    var isFrench = readGoogTrans().indexOf('/fr') !== -1;
+    isFrench = readGoogTrans().indexOf('/fr') !== -1;
 
     /* ---------- widget host div (must exist before the element script runs) ---------- */
     var host = document.createElement('div');
@@ -45,23 +48,69 @@
 
     function updateButton() {
         if (isFrench) {
-            button.innerHTML = '🇬🇧 English';
+            button.textContent = '🇬🇧 English';
         } else {
-            button.innerHTML = '🇫🇷 Français';
+            button.textContent = '🇫🇷 Français';
         }
     }
     updateButton();
 
-    button.addEventListener('click', function () {
-        if (isFrench) {
-            // Back to English: expire the cookie so the next load stays original.
-            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
-        } else {
-            // Switch to French: the widget reads this cookie on load.
-            document.cookie = 'googtrans=%2Fen%2Ffr; path=/';
-            document.cookie = 'googtrans=/en/fr; path=/';
-        }
+    /* ---------- language switching ---------- */
+    function findCombo() {
+        return document.querySelector('select.goog-te-combo');
+    }
+
+    /* Once the widget is up, trust the real combo state over the cookie guess. */
+    function syncLabelWithWidget(tries) {
+        setTimeout(function () {
+            var combo = findCombo();
+            if (combo) {
+                isFrench = combo.value === 'fr';
+                updateButton();
+            } else if (tries > 0) {
+                syncLabelWithWidget(tries - 1);
+            }
+        }, 500);
+    }
+    syncLabelWithWidget(6);
+
+    function switchToFrench() {
+        var tries = 0;
+        (function attempt() {
+            var combo = findCombo();
+            if (combo) {
+                combo.value = 'fr';
+                combo.dispatchEvent(new Event('change'));
+                isFrench = true;
+                updateButton();
+                return;
+            }
+            tries++;
+            if (tries > 10) {
+                button.textContent = '🇫🇷 Translation unavailable';
+                alert('Translation needs an internet connection. Please connect and try again.');
+                setTimeout(updateButton, 2500);
+                return;
+            }
+            setTimeout(attempt, 300);
+        })();
+    }
+
+    function switchToEnglish() {
+        // Expire the cookie so the next load renders the original English page.
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
         window.location.reload();
+    }
+
+    button.addEventListener('click', function () {
+        // Decide from the live combo when possible, else from our tracked state.
+        var combo = findCombo();
+        var french = combo ? combo.value === 'fr' : isFrench;
+        if (french) {
+            switchToEnglish();
+        } else {
+            switchToFrench();
+        }
     });
 
     /* ---------- load the Google Translate widget ---------- */
@@ -73,7 +122,7 @@
                 autoDisplay: false
             }, 'iq-google-translate');
         } catch (error) {
-            // Widget failed to build; the button stays harmless if offline.
+            // Widget failed to build; the button shows the offline message on click.
         }
     };
 
