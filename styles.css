@@ -1395,6 +1395,42 @@ code {
     height: 240px;
 }
 
+/* Manhattan distance */
+.grid-canvas {
+    display: block;
+    margin: 1rem auto;
+    background: var(--white);
+    border: 3px solid #bbf7d0;
+    border-radius: 12px;
+    max-width: 100%;
+    height: auto;
+}
+
+.coord-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin: 1rem 0;
+}
+
+.coord-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.coord-slider {
+    width: 170px;
+    margin: 0;
+}
+
+.coord-controls label span {
+    color: var(--primary-dark);
+    text-align: center;
+}
+
 .circle-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

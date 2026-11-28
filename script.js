@@ -149,6 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initCircleExplorer();
     initCirclePartGame();
     initFourierVisualizer();
+    initManhattanExplorer();
+    initTaxiGame();
 
     // 10. Mini Games
     initRocketGame();
@@ -1000,6 +1002,161 @@ function initFourierVisualizer() {
         } else {
             start();
         }
+    });
+}
+
+/* ===================== MANHATTAN DISTANCE ===================== */
+
+function drawManhattanGrid(canvas, ax, ay, bx, by, showPath) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const cells = 10;
+    const cell = canvas.width / cells;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f0fdf4';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Grid lines
+    ctx.strokeStyle = '#bbf7d0';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= cells; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * cell, 0);
+        ctx.lineTo(i * cell, canvas.height);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * cell);
+        ctx.lineTo(canvas.width, i * cell);
+        ctx.stroke();
+    }
+
+    // Street numbers
+    ctx.fillStyle = '#86efac';
+    ctx.font = 'bold 10px Consolas, monospace';
+    for (let i = 0; i < cells; i++) {
+        ctx.fillText(i, i * cell + 3, canvas.height - 5);
+        ctx.fillText(i, 3, i * cell + 12);
+    }
+
+    const px = (v) => v * cell + cell / 2;
+    // Note: y grows upward on the map, so flip the vertical axis.
+    const py = (v) => (cells - 1 - v) * cell + cell / 2;
+
+    if (showPath) {
+        // L-shaped taxi route: across first, then up
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px(ax), py(ay));
+        ctx.lineTo(px(bx), py(ay));
+        ctx.lineTo(px(bx), py(by));
+        ctx.stroke();
+    }
+
+    // Taxi point A (blue)
+    ctx.fillStyle = '#2563eb';
+    ctx.beginPath();
+    ctx.arc(px(ax), py(ay), 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('A', px(ax), py(ay) + 4);
+
+    // Passenger point B (green)
+    ctx.fillStyle = '#16a34a';
+    ctx.beginPath();
+    ctx.arc(px(bx), py(by), 11, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('B', px(bx), py(by) + 4);
+    ctx.textAlign = 'start';
+}
+
+function initManhattanExplorer() {
+    const canvas = document.getElementById('manhattan-canvas');
+    if (!canvas) return;
+
+    const sliders = {
+        ax: document.getElementById('exp-ax'),
+        ay: document.getElementById('exp-ay'),
+        bx: document.getElementById('exp-bx'),
+        by: document.getElementById('exp-by')
+    };
+    const labels = {
+        ax: document.getElementById('exp-ax-val'),
+        ay: document.getElementById('exp-ay-val'),
+        bx: document.getElementById('exp-bx-val'),
+        by: document.getElementById('exp-by-val')
+    };
+    const dxEl = document.getElementById('exp-dx');
+    const dyEl = document.getElementById('exp-dy');
+    const totalEl = document.getElementById('exp-total');
+    const scenarioEl = document.getElementById('exp-scenario');
+
+    function update() {
+        const ax = parseInt(sliders.ax.value);
+        const ay = parseInt(sliders.ay.value);
+        const bx = parseInt(sliders.bx.value);
+        const by = parseInt(sliders.by.value);
+
+        labels.ax.textContent = ax;
+        labels.ay.textContent = ay;
+        labels.bx.textContent = bx;
+        labels.by.textContent = by;
+
+        const dx = Math.abs(ax - bx);
+        const dy = Math.abs(ay - by);
+        const total = dx + dy;
+
+        dxEl.textContent = dx;
+        dyEl.textContent = dy;
+        totalEl.textContent = total;
+
+        drawManhattanGrid(canvas, ax, ay, bx, by, true);
+
+        scenarioEl.textContent = `The taxi drives ${dx} block${dx === 1 ? '' : 's'} across, then ${dy} block${dy === 1 ? '' : 's'} up — a total of ${total} block${total === 1 ? '' : 's'}! (|${ax} − ${bx}| + |${ay} − ${by}|)`;
+    }
+
+    Object.values(sliders).forEach(slider => {
+        if (slider) slider.addEventListener('input', update);
+    });
+    update();
+}
+
+function initTaxiGame() {
+    const canvas = document.getElementById('taxi-canvas');
+    if (!canvas) return;
+
+    initInputExercise('taxi-exercise', () => {
+        const ax = randInt(0, 9);
+        const ay = randInt(0, 9);
+        let bx = randInt(0, 9);
+        let by = randInt(0, 9);
+        // Make sure the passenger is never standing on the taxi.
+        if (bx === ax && by === ay) bx = (bx + 3) % 10;
+
+        const dx = Math.abs(ax - bx);
+        const dy = Math.abs(ay - by);
+        const answer = dx + dy;
+
+        drawManhattanGrid(canvas, ax, ay, bx, by, false);
+
+        return {
+            question: `Taxi at A(${ax}, ${ay}) → passenger at B(${bx}, ${by}). How many blocks is the ride?`,
+            answer: answer,
+            hint: `|${ax} − ${bx}| + |${ay} − ${by}| = ${dx} + ${dy} = ${answer} blocks.`
+        };
     });
 }
 
@@ -2006,6 +2163,16 @@ const TEST_QUESTION_GENERATORS = [
             { question: 'If x + 9 = 15, what is x?', answer: 6 },
             { question: 'If x² = 36, what is the positive value of x?', answer: 6 },
             { question: 'If x³ = 27, what is x?', answer: 3 }
+        ];
+        return randChoice(options);
+    },
+    // 12. Manhattan distance
+    () => {
+        const options = [
+            { question: 'What is the Manhattan distance between (1, 2) and (4, 6)?', answer: 7 },
+            { question: 'What is the Manhattan distance between (0, 0) and (3, 4)?', answer: 7 },
+            { question: 'What is the Manhattan distance between (2, 5) and (8, 1)?', answer: 10 },
+            { question: 'Manhattan distance = ?', answer: '|x₁ − x₂| + |y₁ − y₂|', choices: shuffleQuestions(['|x₁ − x₂| + |y₁ − y₂|', '(x₁ − x₂) × (y₁ − y₂)', 'x₁ + y₁ + x₂ + y₂', 'x₁ × y₁ − x₂ × y₂']) }
         ];
         return randChoice(options);
     }

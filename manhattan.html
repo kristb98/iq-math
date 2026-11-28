@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQ Math — Manhattan Distance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-brand"><a href="index.html">IQ Math</a></div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="test.html">Test</a></li>
+    </ul>
+</nav>
+
+    <main class="topic-page">
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <div class="breadcrumb">
+                <span>Physics &amp; Dimensions</span> / <span>Manhattan Distance</span>
+            </div>
+
+            <h2>🗺️ Manhattan Distance: The Taxi Cab Rule</h2>
+            <p>Imagine you are a <strong>taxi driver in Manhattan</strong>, New York City. You cannot drive diagonally through buildings — you must follow the streets! The distance a taxi drives is called the <strong>Manhattan distance</strong>.</p>
+
+            <h3>🚕 The Big Idea</h3>
+            <p>To get from point A to point B, the taxi drives some blocks <strong>east or west</strong>, then some blocks <strong>north or south</strong>. Add them up — that is the Manhattan distance!</p>
+
+            <div class="highlight-box">
+                <h3>The Formula</h3>
+                <p class="big-result">|x₁ − x₂| + |y₁ − y₂|</p>
+                <p>Those little bars <code>| |</code> mean <strong>absolute value</strong>: how far apart the numbers are, ignoring direction. It is never negative!</p>
+            </div>
+
+            <h3>Worked Examples</h3>
+            <div class="example-grid">
+                <div class="example-card">A(1, 2) → B(4, 6)<br>|1 − 4| + |2 − 6| = 3 + 4<br><strong>= 7 blocks</strong></div>
+                <div class="example-card">A(0, 0) → B(5, 3)<br>|0 − 5| + |0 − 3| = 5 + 3<br><strong>= 8 blocks</strong></div>
+                <div class="example-card">A(2, 7) → B(2, 7)<br>|2 − 2| + |7 − 7| = 0 + 0<br><strong>= 0 blocks</strong> (same spot!)</div>
+            </div>
+
+            <h3>🚕 Taxi vs 🐦 Crow</h3>
+            <p>A bird can fly <strong>straight</strong> across the city (that distance is called the <strong>Euclidean distance</strong>). A taxi must follow the grid, so the Manhattan distance is always <strong>the same or longer</strong>.</p>
+            <p>From (0, 0) to (3, 4): the bird flies 5 blocks straight, but the taxi drives |3| + |4| = <strong>7 blocks</strong>. That is why Manhattan distance is also called <strong>taxicab distance</strong>!</p>
+
+            <div class="visual-box">
+                <h3>🗺️ Grid Explorer</h3>
+                <p>Move the sliders to place the taxi (blue) and the passenger (green). Watch the taxi's L-shaped route and the block count change!</p>
+                <div class="coord-controls">
+                    <label>Taxi A x: <input type="range" min="0" max="9" value="1" class="slider coord-slider" id="exp-ax"><span id="exp-ax-val">1</span></label>
+                    <label>Taxi A y: <input type="range" min="0" max="9" value="2" class="slider coord-slider" id="exp-ay"><span id="exp-ay-val">2</span></label>
+                    <label>Passenger B x: <input type="range" min="0" max="9" value="7" class="slider coord-slider" id="exp-bx"><span id="exp-bx-val">7</span></label>
+                    <label>Passenger B y: <input type="range" min="0" max="9" value="8" class="slider coord-slider" id="exp-by"><span id="exp-by-val">8</span></label>
+                </div>
+                <canvas id="manhattan-canvas" width="300" height="300" class="grid-canvas"></canvas>
+                <div class="circle-stats">
+                    <p>↔️ Blocks across: <strong><span id="exp-dx">6</span></strong></p>
+                    <p>↕️ Blocks up/down: <strong><span id="exp-dy">6</span></strong></p>
+                    <p>🚕 Total taxi ride: <strong><span id="exp-total">12</span></strong> blocks</p>
+                </div>
+                <p id="exp-scenario" class="visual-feedback">The taxi drives 6 blocks across, then 6 blocks up — a total of 12 blocks!</p>
+            </div>
+
+            <div class="game-box">
+                <h3>🚕 Mini Game: Taxi Driver!</h3>
+                <div class="stickman-hint">
+                    <div class="stickman" id="taxi-stickman">
+                        <div class="s-head"></div>
+                        <div class="s-body"></div>
+                        <div class="s-arm s-left-arm"></div>
+                        <div class="s-arm s-right-arm"></div>
+                        <div class="s-leg s-left-leg"></div>
+                        <div class="s-leg s-right-leg"></div>
+                    </div>
+                    <p>Stickman the taxi driver needs to know how many blocks the ride is. Count the grid and tell him!</p>
+                </div>
+                <p>A passenger appears somewhere on the map. How many blocks must the taxi drive to reach them?</p>
+                <canvas id="taxi-canvas" width="300" height="300" class="grid-canvas"></canvas>
+                <div class="exercise" id="taxi-exercise" style="border:none; box-shadow:none; margin-top:1rem;">
+                    <p class="exercise-question"></p>
+                    <input type="number" class="exercise-input" placeholder="How many blocks?">
+                    <button class="exercise-submit">Check</button>
+                    <button class="exercise-next" style="display:none;">Next Passenger</button>
+                    <p class="exercise-feedback"></p>
+                    <p class="exercise-streak">Streak: 0</p>
+                </div>
+            </div>
+
+            <div class="quiz" data-quiz="manhattan">
+                <h3>Quick Quiz</h3>
+                <p>What is the Manhattan distance between (0, 0) and (3, 4)?</p>
+                <div class="options">
+                    <button data-answer="wrong">5</button>
+                    <button data-answer="correct">7</button>
+                    <button data-answer="wrong">12</button>
+                    <button data-answer="wrong">1</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <div class="quiz" data-quiz="manhattan2">
+                <h3>Quick Quiz 2</h3>
+                <p>A taxi drives 2 blocks east, then 5 blocks north. What is the Manhattan distance it travelled?</p>
+                <div class="options">
+                    <button data-answer="wrong">7 blocks only if it returns</button>
+                    <button data-answer="correct">7 blocks</button>
+                    <button data-answer="wrong">10 blocks</button>
+                    <button data-answer="wrong">3 blocks</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 IQ Math. Learn math the smart way.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

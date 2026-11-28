@@ -1,5 +1,5 @@
 /* IQ Math offline cache */
-const CACHE_NAME = 'iq-math-v5';
+const CACHE_NAME = 'iq-math-v7';
 const CORE_FILES = [
     './',
     './index.html',
@@ -20,6 +20,7 @@ const CORE_FILES = [
     './finding_numbers.html',
     './hexation.html',
     './log.html',
+    './manhattan.html',
     './pentation.html',
     './pi.html',
     './pi_explorer.html',

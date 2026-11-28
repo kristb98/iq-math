@@ -131,16 +131,10 @@ function buildTieredGenerators(tier) {
             return Object.assign({ topic: 'Logarithms' }, randChoice(options));
         },
         () => {
-            const options = hard ? [
+            const options = [
                 { question: 'In E = mc², what is the exponent on c?', answer: 2 },
-                { question: 'For m = 10 kg, E ≈ 90 × 10¹⁶ J. What is the coefficient?', answer: 90 },
-                { question: 'For m = 0.5 kg, E ≈ 4.5 × 10¹⁶ J. What is the coefficient?', answer: 4.5 },
-                { question: 'E = what?', answer: 'mc²', choices: shuffleQuestions(['mc²', 'm²c', '2mc', 'm + c²']) }
-            ] : [
-                { question: 'In E = mc², what is the exponent on c?', answer: 2 },
-                { question: 'For m = 2 kg, E ≈ 18 × 10¹⁶ J. What is the coefficient?', answer: 18 },
-                { question: 'For m = 5 kg, E ≈ 45 × 10¹⁶ J. What is the coefficient?', answer: 45 },
-                { question: 'E = what?', answer: 'mc²', choices: shuffleQuestions(['mc²', 'cm²', 'c² + m', 'm ÷ c²']) }
+                { question: 'E = what?', answer: 'mc²', choices: shuffleQuestions(['mc²', 'm²c', '2mc', 'm + c²']) },
+                { question: 'E = what? (m is mass, c is the speed of light)', answer: 'mc²', choices: shuffleQuestions(['mc²', 'cm²', 'c² + m', 'm ÷ c²']) }
             ];
             return Object.assign({ topic: 'E=mc²' }, randChoice(options));
         },
@@ -181,6 +175,19 @@ function buildTieredGenerators(tier) {
                 { question: 'How many digits after the decimal are in 3.14?', answer: 2 }
             ];
             return Object.assign({ topic: 'Pi & Circles' }, randChoice(options));
+        },
+        () => {
+            const options = hard ? [
+                { question: 'What is the Manhattan distance between (7, 12) and (3, 20)?', answer: 12 },
+                { question: 'What is the Manhattan distance between (9, 2) and (4, 15)?', answer: 18 },
+                { question: 'Manhattan distance = ?', answer: '|x₁ − x₂| + |y₁ − y₂|', choices: shuffleQuestions(['|x₁ − x₂| + |y₁ − y₂|', '(x₁ − x₂) × (y₁ − y₂)', 'x₁ + y₁ + x₂ + y₂', 'x₁ × y₁ − x₂ × y₂']) }
+            ] : [
+                { question: 'What is the Manhattan distance between (0, 0) and (3, 4)?', answer: 7 },
+                { question: 'What is the Manhattan distance between (1, 2) and (4, 6)?', answer: 7 },
+                { question: 'What is the Manhattan distance between (2, 5) and (8, 1)?', answer: 10 },
+                { question: 'Manhattan distance = ?', answer: '|x₁ − x₂| + |y₁ − y₂|', choices: shuffleQuestions(['|x₁ − x₂| + |y₁ − y₂|', '(x₁ − x₂) × (y₁ − y₂)', 'x₁ + y₁ + x₂ + y₂', 'x₁ × y₁ − x₂ × y₂']) }
+            ];
+            return Object.assign({ topic: 'Manhattan Distance' }, randChoice(options));
         }
     ];
 }
