@@ -45,9 +45,9 @@
 
     function updateButton() {
         if (isFrench) {
-            button.innerHTML = '🇬🇧 Show English';
+            button.innerHTML = '🇬🇧 English';
         } else {
-            button.innerHTML = '🇫🇷 Traduire en français';
+            button.innerHTML = '🇫🇷 Français';
         }
     }
     updateButton();
