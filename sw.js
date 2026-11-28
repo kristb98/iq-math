@@ -1,5 +1,5 @@
 /* IQ Math offline cache */
-const CACHE_NAME = 'iq-math-v13';
+const CACHE_NAME = 'iq-math-v14';
 const CORE_FILES = [
     './',
     './index.html',

@@ -103,14 +103,34 @@
     }
 
     button.addEventListener('click', function () {
-        // Decide from the live combo when possible, else from our tracked state.
-        var combo = findCombo();
-        var french = combo ? combo.value === 'fr' : isFrench;
-        if (french) {
-            switchToEnglish();
-        } else {
-            switchToFrench();
-        }
+        // Decide from the live combo when possible. If the widget is not
+        // ready yet, wait for it rather than trusting the cookie guess,
+        // so an early click can never go the wrong way.
+        var tries = 0;
+        (function decide() {
+            var combo = findCombo();
+            if (combo) {
+                if (combo.value === 'fr') {
+                    switchToEnglish();
+                } else {
+                    switchToFrench();
+                }
+                return;
+            }
+            tries++;
+            if (tries > 10) {
+                // No widget at all (most likely offline).
+                if (isFrench) {
+                    switchToEnglish();
+                } else {
+                    button.textContent = '🇫🇷 Translation unavailable';
+                    alert('Translation needs an internet connection. Please connect and try again.');
+                    setTimeout(updateButton, 2500);
+                }
+                return;
+            }
+            setTimeout(decide, 300);
+        })();
     });
 
     /* ---------- load the Google Translate widget ---------- */
