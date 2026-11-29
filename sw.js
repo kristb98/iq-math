@@ -1,5 +1,5 @@
 /* IQ Math offline cache */
-const CACHE_NAME = 'iq-math-v17';
+const CACHE_NAME = 'iq-math-v18';
 const CORE_FILES = [
     './',
     './index.html',
@@ -40,7 +40,11 @@ const CORE_FILES = [
 
 self.addEventListener('install', event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_FILES)).then(() => self.skipWaiting())
+        caches.open(CACHE_NAME).then(cache =>
+            // cache: 'reload' bypasses the browser HTTP cache so every
+            // version bump precaches genuinely fresh files.
+            Promise.all(CORE_FILES.map(file => cache.add(new Request(file, { cache: 'reload' }))))
+        ).then(() => self.skipWaiting())
     );
 });
 
