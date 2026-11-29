@@ -186,6 +186,19 @@
         'No attempts recorded yet.': 'Aucune tentative enregistrée pour le moment.',
         'Enter a number to answer.': 'Entrez un nombre pour répondre.',
 
+        /* Emoji-prefixed titles and games */
+        '🗺️ Manhattan Distance: The Taxi Cab Rule': '🗺️ Distance de Manhattan : la règle du taxi',
+        '🔵 Pi & Circles: From Radius to Waves': '🔵 Pi et cercles : du rayon aux ondes',
+        '🚀 Mini Game: Rocket to 80!': '🚀 Mini-jeu : la fusée vers 80 !',
+        '🐾 Mini Game: Animal Line-Up!': '🐾 Mini-jeu : le défilé des animaux !',
+        '💡 Mini Game: Light the City!': '💡 Mini-jeu : allume la ville !',
+        '🃏 Mini Game: Power Match!': '🃏 Mini-jeu : les paires de puissances !',
+        '🎯 Mini Game: Build the Square!': '🎯 Mini-jeu : construis le carré !',
+        '🧱 Mini Game: Fill the Cube!': '🧱 Mini-jeu : remplis le cube !',
+        '🔍 Mini Game: Count the Parts!': '🔍 Mini-jeu : compte les éléments !',
+        '🚕 Mini Game: Taxi Driver!': '🚕 Mini-jeu : chauffeur de taxi !',
+        '🦸 Stickman Physics Lab': '🦸 Laboratoire de physique du stickman',
+
         /* Standalone games */
         '🥧 Pi Explorer': '🥧 Explorateur Pi',
         'Explore π': 'Explorer π',
@@ -213,8 +226,10 @@
         'Found:': 'Trouvés :',
         'Matches:': 'Paires :',
         'Parts explored:': 'Parties explorées :',
-        'Matches: ': 'Paires : ',
-        'Question': 'Question'
+        'Question 2 of 3:': 'Question 2 sur 3 :',
+        '✅ Correct!': '✅ Correct !',
+        '❌ Not quite.': '❌ Pas tout à fait.',
+        '✅ Perfect!': '✅ Parfait !'
     };
 
     /* Placeholders (input hints) */
