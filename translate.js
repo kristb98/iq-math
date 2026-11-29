@@ -278,7 +278,115 @@
         '✅ Correct! Streak saved.': '✅ Correct ! Série sauvegardée.',
         '✅ Correct! Streak saved. 🛡️ Shield used — streak saved!': '✅ Correct ! Série sauvegardée. 🛡️ Bouclier utilisé — série sauvegardée !',
         '✅ Correct! Streak saved. 🛡️ Shield earned!': '✅ Correct ! Série sauvegardée. 🛡️ Bouclier gagné !',
-        '❌ Not quite — try again.': '❌ Pas tout à fait — réessaie.'
+        '❌ Not quite — try again.': '❌ Pas tout à fait — réessaie.',
+
+        /* Home page: Number of the Day */
+        'Number of the Day': 'Le nombre du jour',
+        'The surprising factorial': 'La factorielle surprenante',
+        'Zero factorial equals 1, not 0. It is the empty product — the neutral starting point for counting arrangements.': 'La factorielle de zéro vaut 1, pas 0. C\u2019est le produit vide — le point de départ neutre pour compter les arrangements.',
+        'The taxi-cab number': 'Le nombre du taxi',
+        'The smallest number that can be written as a sum of two cubes in two different ways: 1³ + 12³ = 9³ + 10³.': 'Le plus petit nombre qui s\u2019écrit comme somme de deux cubes de deux façons différentes : 1³ + 12³ = 9³ + 10³.',
+        'A factorial giant': 'Un géant factoriel',
+        '7! = 5040. It was once considered a perfect number of days in a week-inspired calendar.': '7! = 5040. On l\u2019a longtemps considéré comme un nombre parfait de jours dans un calendrier inspiré de la semaine.',
+        'Kaprekar\u2019s constant': 'La constante de Kaprekar',
+        'Take any 4-digit number, sort its digits high and low, subtract, and repeat. You always land on 6174.': 'Prends un nombre à 4 chiffres, classe ses chiffres du plus grand au plus petit, soustrais, recommence. Tu arrives toujours sur 6174.',
+        'The cycling number': 'Le nombre cyclique',
+        'Multiply it by 2, 3, 4, 5 or 6 and you get the same digits, just rotated.': 'Multiplie-le par 2, 3, 4, 5 ou 6 : tu obtiens les mêmes chiffres, juste tournés.',
+        'A power tower': 'Une tour de puissances',
+        '2↑↑4 = 2^(2^(2^2)) = 65536. One more level already has over 19,000 digits.': '2↑↑4 = 2^(2^(2^2)) = 65536. Un niveau de plus dépasse déjà 19 000 chiffres.',
+        'Pi\u2019s opening act': 'Le lever de rideau de pi',
+        'Pi never ends and never repeats as far as we know. Five decimals are already enough to build most circles.': 'Pi ne finit jamais et ne se répète jamais, autant qu\u2019on le sache. Cinq décimales suffisent déjà pour tracer la plupart des cercles.',
+        'Tesseract corners': 'Les coins du tésséract',
+        'A 4D hypercube has 16 vertices, 32 edges, 24 square faces and 8 cubic cells.': 'Un hypercube 4D a 16 sommets, 32 arêtes, 24 faces carrées et 8 cellules cubiques.',
+        'The magic reversal': 'Le renversement magique',
+        'Pick a 3-digit number, reverse it, subtract the smaller from the larger, then add the reverse. You get 1089.': 'Prends un nombre à 3 chiffres, inverse-le, soustrais le plus petit du plus grand, puis ajoute son inverse. Tu obtiens 1089.',
+        'The answer (allegedly)': 'La réponse (soit-disant)',
+        'In math it is also the smallest number expressible as a sum of three cubes in more than one way.': 'En maths, c\u2019est aussi le plus petit nombre qui s\u2019écrit comme somme de trois cubes de plusieurs façons.',
+        'Nine squared': 'Neuf au carré',
+        '9² = 81, and 8 + 1 = 9. Multiply 12345679 by 81 and you get 999999999.': '9² = 81, et 8 + 1 = 9. Multiplie 12345679 par 81 et tu obtiens 999999999.',
+        'Pentation\u2019s cousin': 'Le cousin de la pentation',
+        '4⁶ = 4096, while 2↑↑↑3 is already 65536. Hyper-growth makes ordinary powers look tiny.': '4⁶ = 4096, alors que 2↑↑↑3 vaut déjà 65536. L\u2019hyper-croissance rend les puissances ordinaires minuscules.',
+
+        /* Home page: Mastery Skill Tree */
+        'Mastery Skill Tree': 'Arbre de compétences',
+        '🧠 Mastery Skill Tree': '🧠 Arbre de compétences',
+        'Get three right in a row to master a topic.': 'Réussis trois de suite pour maîtriser un sujet.',
+        'Unlock topics as you improve': 'Débloque les sujets en progressant',
+        'Roots ²': 'Racines ²',
+        'Roots ³': 'Racines ³',
+        'Find x': 'Trouve x',
+
+        /* Home page: More Ways to Play */
+        'More Ways to Play': 'D\u2019autres façons de jouer',
+        '🧪 Mixed Test': '🧪 Test mixte',
+        'Explorer, Challenge and Master levels': 'Niveaux Explorateur, Défi et Maître',
+        '👑 Boss Battle': '👑 Combat de boss',
+        'Twelve master questions against the clock': 'Douze questions de maître contre le chronomètre',
+        '📓 Mistake Journal': '📓 Journal des erreurs',
+        'Review the ones you missed': 'Revise celles que tu as ratées',
+        '🏅 Achievement Cabinet': '🏅 Vitrine des succès',
+        'Collect every badge': 'Collectionne tous les badges',
+        '🏗️ Growth Playground': '🏗️ Aire de croissance',
+        'Watch a power tower explode': 'Regarde une tour de puissances exploser',
+        '🌀 4D Rotator': '🌀 Rotation 4D',
+        'Spin a tesseract in four dimensions': 'Fais tourner un tésséract en quatre dimensions',
+        '🃏 Flashcard Lab': '🃏 Laboratoire de cartes',
+        'Spaced repetition from your weak spots': 'Répétition espacée sur tes points faibles',
+        '⏱️ Speed Run Arena': '⏱️ Arène de vitesse',
+        'Ten questions in sixty seconds': 'Dix questions en soixante secondes',
+        '🕵️ Math Detective': '🕵️ Détective maths',
+        'Follow the clues, crack the case': 'Suis les indices, résous l\u2019affaire',
+        '🗺️ Story Quests': '🗺️ Quêtes narratives',
+        'Three stages and a mini-boss': 'Trois étapes et un mini-boss',
+        '🔢 Base Explorer': '🔢 Explorateur des bases',
+        'Binary, octal and hexadecimal': 'Binaire, octal et hexadécimal',
+        '🎨 Cosmetics Shop': '🎨 Boutique de cosmétiques',
+        'Spend points on themes and frames': 'Dépense tes points en thèmes et cadres',
+        '📄 Progress Report': '📄 Rapport de progression',
+        'Printable summary of your journey': 'Résumé imprimable de ton parcours',
+
+        /* Home page: achievements */
+        'Achievements': 'Succès',
+        '— badges unlock as you play.': '— les badges se débloquent en jouant.',
+        'Open the full cabinet →': 'Ouvre la vitrine complète →',
+        'Locked': 'Verrouillé',
+        'First Steps': 'Premiers pas',
+        'Complete your first mixed test.': 'Termine ton premier test mixte.',
+        'Sharp Shooter': 'Tireur d\u2019élite',
+        'Score at least 80% on a mixed test.': 'Obtiens au moins 80 % à un test mixte.',
+        'Flawless': 'Sans faute',
+        'Get every question right in one test.': 'Réussis toutes les questions d\u2019un test.',
+        'Regular': 'Régulier',
+        'Complete 10 mixed tests.': 'Termine 10 tests mixtes.',
+        'On a Roll': 'En série',
+        'Reach a 3-day daily streak.': 'Atteins une série quotidienne de 3 jours.',
+        'Week Warrior': 'Guerrier de la semaine',
+        'Reach a 7-day daily streak.': 'Atteins une série quotidienne de 7 jours.',
+        'Boss Slayer': 'Tueur de boss',
+        'Beat a boss battle with 80% or more.': 'Gagne un combat de boss avec 80 % ou plus.',
+        'Lightning': 'Éclair',
+        'Finish a boss battle in 90 seconds or less.': 'Termine un combat de boss en 90 secondes ou moins.',
+        'Learner': 'Apprenant',
+        'Mark 3 missed questions as reviewed.': 'Marque 3 questions ratées comme révisées.',
+        'Skill Builder': 'Bâtisseur',
+        'Master 3 topics (3 right in a row).': 'Maîtrise 3 sujets (3 bonnes réponses de suite).',
+        'Speed Demon': 'Démon de vitesse',
+        'Score 8 or more in a 60-second speed run.': 'Marque 8 points ou plus en un speed run de 60 secondes.',
+        'Sleuth': 'Limier',
+        'Solve 2 Math Detective cases.': 'Résous 2 affaires du Détective maths.',
+        'Quest Complete': 'Quête accomplie',
+        'Finish a story quest.': 'Termine une quête narrative.',
+        'Secret Keeper': 'Gardien des secrets',
+        'Find all 10 hidden digits.': 'Trouve les 10 chiffres cachés.',
+        'Decorator': 'Décorateur',
+        'Unlock 3 cosmetics.': 'Débloque 3 cosmétiques.',
+        'New badge unlocked!': 'Nouveau badge débloqué !',
+        'New badges unlocked!': 'Nouveaux badges débloqués !',
+
+        /* Home page: hidden digits + daily done */
+        'Hidden digit hunt:': 'Chasse aux chiffres cachés :',
+        '— look for ✦ across the topic pages.': '— cherche ✦ sur les pages des sujets.',
+        '✅ Done for today — come back tomorrow!': '✅ Terminé pour aujourd\u2019hui — reviens demain !'
     };
 
     /* Prefix matches for labels with live numbers after them */
@@ -422,6 +530,46 @@
             var c = parseInt(shield[1], 10);
             originals.set(node, raw);
             node.nodeValue = raw.replace(key, '🛡️ ' + c + (c > 1 ? ' boucliers' : ' bouclier'));
+            return true;
+        }
+
+        /* N / M topics mastered */
+        var mastered = key.match(/^(\d+) \/ (\d+) topics mastered$/);
+        if (mastered) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, mastered[1] + ' / ' + mastered[2] + ' sujets maîtrisés');
+            return true;
+        }
+
+        /* N / M unlocked */
+        var unlocked = key.match(/^(\d+) \/ (\d+) unlocked$/);
+        if (unlocked) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, unlocked[1] + ' / ' + unlocked[2] + ' débloqués');
+            return true;
+        }
+
+        /* N / M digits found */
+        var digits = key.match(/^(\d+) \/ (\d+) digits found$/);
+        if (digits) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, digits[1] + ' / ' + digits[2] + ' chiffres trouvés');
+            return true;
+        }
+
+        /* Badge unlock dates: "Unlocked 2026-11-20" */
+        var unlockedOn = key.match(/^Unlocked (\d{4}-\d{2}-\d{2})$/);
+        if (unlockedOn) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, 'Débloqué le ' + unlockedOn[1]);
+            return true;
+        }
+
+        /* 🥚 Hidden digit found: 7 (3/10) */
+        var egg = key.match(/^🥚 Hidden digit found: (\d+) \((\d+)\/(\d+)\)$/);
+        if (egg) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, '🥚 Chiffre caché trouvé : ' + egg[1] + ' (' + egg[2] + '/' + egg[3] + ')');
             return true;
         }
 
