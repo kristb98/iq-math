@@ -1,43 +1,255 @@
-/* IQ Math — French translation button.
- * Adds a floating button on every page.
- * To French:  drive the Google Translate combo box to 'fr'.
- * To English: expire the translation cookie and reload.
- * The button label self-corrects from the real combo state.
+/* IQ Math — built-in French translation.
+ * No external service: the dictionary lives in the site.
+ * Toggling translates the page in place and restores it exactly,
+ * and a live observer keeps translating content the games create.
  */
 (function () {
     'use strict';
 
-    var isFrench = false;
+    var LANG_KEY = 'iqMathLang';
+    var currentLang = 'en';
+    try {
+        currentLang = localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en';
+    } catch (error) {
+        currentLang = 'en';
+    }
 
-    /* ---------- styles ---------- */
+    /* ---------- French dictionary (exact text matches) ---------- */
+    var FR = {
+        /* Shared chrome */
+        'Home': 'Accueil',
+        '← Back to Home': '← Retour à l\u2019accueil',
+        '© 2026 IQ Math. Learn math the smart way.': '© 2026 IQ Math. Apprenez les maths intelligemment.',
+
+        /* Home page */
+        'Welcome to': 'Bienvenue sur',
+        'Learn math the fun way with clear examples, interactive visuals, and mini games!': 'Apprenez les maths en vous amusant avec des exemples clairs, des visuels interactifs et des mini-jeux !',
+        'Explore Topics': 'Explorer les sujets',
+        'Start Learning': 'Commencer',
+        'Choose a Category': 'Choisissez une catégorie',
+        'Pick a high-level topic to explore. Each card has many fun topics inside!': 'Choisissez un grand thème à explorer. Chaque carte cache plein de sujets amusants !',
+        'Numbers & Operations': 'Nombres et opérations',
+        'Exponents & Growth': 'Exposants et croissance',
+        'Physics & Dimensions': 'Physique et dimensions',
+        'Factorials, roots, pi, and solving for x': 'Factorielles, racines, pi et résoudre pour x',
+        'Powers, tetration, pentation, hexation, logarithms': 'Puissances, tétration, pentation, hexation, logarithmes',
+        'Einstein\u2019s equation, the 4D tesseract, and taxi-cab distances': 'L\u2019équation d\u2019Einstein, le tésséract 4D et les distances en taxi',
+        'Einstein\'s equation, the 4D tesseract, and taxi-cab distances': 'L\u2019équation d\u2019Einstein, le tésséract 4D et les distances en taxi',
+        'All Topics': 'Tous les sujets',
+        '2 topics': '2 sujets',
+        '3 topics': '3 sujets',
+        '4 topics': '4 sujets',
+        '5 topics': '5 sujets',
+
+        /* Topic names */
+        'Factorials': 'Factorielles',
+        'Square Roots': 'Racines carrées',
+        'Cube Roots': 'Racines cubiques',
+        'Pi & Circles': 'Pi et cercles',
+        'Finding Numbers': 'Trouver les nombres',
+        'Powers': 'Puissances',
+        'Tetration': 'Tétration',
+        'Logarithms': 'Logarithmes',
+        'Tesseract': 'Tésséract',
+        'Manhattan Distance': 'Distance de Manhattan',
+
+        /* Topic page titles */
+        'Pi & Circles: From Radius to Waves': 'Pi et cercles : du rayon aux ondes',
+        'Manhattan Distance: The Taxi Cab Rule': 'Distance de Manhattan : la règle du taxi',
+        '4-Dimensional Concepts: The Tesseract': 'La 4e dimension : le tésséract',
+        'Einstein\'s Most Famous Equation': 'L\u2019équation la plus célèbre d\u2019Einstein',
+        'Einstein\u2019s Most Famous Equation': 'L\u2019équation la plus célèbre d\u2019Einstein',
+        'Exponents': 'Exposants',
+        'Finding Numbers: Solving for x': 'Trouver les nombres : résoudre x',
+
+        /* Shared quiz / exercise / game UI */
+        'Quick Quiz': 'Mini-quiz',
+        'Quick Quiz 2': 'Mini-quiz 2',
+        'Check': 'Vérifier',
+        'Next Question': 'Question suivante',
+        'Try Again': 'Réessayer',
+        'Build It!': 'Construire !',
+        'Fill It!': 'Remplir !',
+        'Launch!': 'Lancer !',
+        'Launch Stickman!': 'Lancer le stickman !',
+        'Practice Again': 'Recommencer',
+        'New equation': 'Nouvelle équation',
+        'Show answer': 'Voir la réponse',
+        'New Random Test': 'Nouveau test aléatoire',
+        'Submit Answer': 'Envoyer la réponse',
+        'Answered': 'Répondu',
+        '✅ Correct! Great job.': '✅ Correct ! Bravo.',
+        '❌ Not quite. Try reviewing the section above.': '❌ Pas tout à fait. Relisez la section ci-dessus.',
+        '✅ Correct': '✅ Correct',
+        '❌ Incorrect': '❌ Faux',
+        '1. Learn': '1. Apprendre',
+        '2. Try': '2. Essayer',
+        '3. Check': '3. Vérifier',
+        '💡 Show Hint': '💡 Voir l\u2019indice',
+        '🙈 Hide Hint': '🙈 Cacher l\u2019indice',
+        'Try to solve it first! 🧠': 'Essaie de résoudre d\u2019abord ! 🧠',
+        'Shuffle Animals': 'Mélanger les animaux',
+
+        /* E=mc² memory test */
+        'Memory Test: Remember E = mc²': 'Test de mémoire : retenez E = mc²',
+        'Study card: Energy equals mass multiplied by the speed of light squared.': 'Carte à apprendre : l\u2019énergie égale la masse multipliée par le carré de la vitesse de la lumière.',
+        'What does E stand for?': 'Que désigne E ?',
+        'What does m stand for?': 'Que désigne m ?',
+        'What does c stand for?': 'Que désigne c ?',
+        'Energy': 'Énergie',
+        'Edges': 'Arêtes',
+        'Exponent': 'Exposant',
+        'Meters': 'Mètres',
+        'Mass': 'Masse',
+        'Motion': 'Mouvement',
+        'Circle': 'Cercle',
+        'Current': 'Courant',
+        'Speed of light': 'Vitesse de la lumière',
+
+        /* Pi memory test */
+        'Memory Test: Remember Pi!': 'Test de mémoire : retenez pi !',
+        'A special number ≈ 3.14': 'Un nombre spécial ≈ 3,14',
+        'A kind of pie': 'Une sorte de tarte',
+        'A type of circle': 'Un type de cercle',
+        'π × diameter': 'π × diamètre',
+        'diameter ÷ 2': 'diamètre ÷ 2',
+        'radius × radius': 'rayon × rayon',
+        'radius ÷ 2': 'rayon ÷ 2',
+        '2 × radius': '2 × rayon',
+        'π × radius': 'π × rayon',
+
+        /* Pi & Circles page */
+        'The Radius': 'Le rayon',
+        'The Diameter': 'Le diamètre',
+        'The Circumference': 'La circonférence',
+        'What is Pi (π)?': 'Qu\u2019est-ce que pi (π) ?',
+        'The Magic of Pi': 'La magie de pi',
+        'The Fourier Technique': 'La technique de Fourier',
+        'Where is Fourier used?': 'Où utilise-t-on Fourier ?',
+        'Circle Explorer': 'Explorateur de cercle',
+        'Name That Part!': 'Comment ça s\u2019appelle ?',
+        'Grid Explorer': 'Explorateur de grille',
+        'Fourier Wave Builder': 'Créateur d\u2019ondes de Fourier',
+        'Big Game: Pi Explorer — Circle Challenge!': 'Grand jeu : Explorateur Pi — le défi des cercles !',
+
+        /* Manhattan page */
+        'The Big Idea': 'L\u2019idée clé',
+        'The Formula': 'La formule',
+        'Worked Examples': 'Exemples corrigés',
+        '🚕 Taxi vs 🐦 Crow': '🚕 Taxi contre 🐦 corbeau',
+        'Taxi Driver!': 'Chauffeur de taxi !',
+        'Taxi A x:': 'Taxi A x :',
+        'Taxi A y:': 'Taxi A y :',
+        'Passenger B x:': 'Passager B x :',
+        'Passenger B y:': 'Passager B y :',
+        '↔️ Blocks across:': '↔️ Blocs horizontaux :',
+        '↕️ Blocks up/down:': '↕️ Blocs verticaux :',
+        '🚕 Total taxi ride:': '🚕 Trajet total du taxi :',
+        'A bird can fly straight across the city (that distance is called the Euclidean distance). A taxi must follow the grid, so the Manhattan distance is always the same or longer.': 'Un oiseau peut traverser la ville en ligne droite (c\u2019est la distance euclidienne). Un taxi doit suivre le quadrillage, donc la distance de Manhattan est toujours égale ou plus longue.',
+        'From (0, 0) to (3, 4): the bird flies 5 blocks straight, but the taxi drives |3| + |4| = 7 blocks. That is why Manhattan distance is also called taxicab distance!': 'De (0, 0) à (3, 4) : l\u2019oiseau vole 5 blocs en ligne droite, mais le taxi parcourt |3| + |4| = 7 blocs. C\u2019est pourquoi la distance de Manhattan s\u2019appelle aussi la distance du taxi !',
+        'To get from point A to point B, the taxi drives some blocks east or west, then some blocks north or south. Add them up — that is the Manhattan distance!': 'Pour aller du point A au point B, le taxi roule quelques blocs vers l\u2019est ou l\u2019ouest, puis quelques blocs vers le nord ou le sud. Additionne-les : c\u2019est la distance de Manhattan !',
+        'A passenger appears somewhere on the map. How many blocks must the taxi drive to reach them?': 'Un passager apparaît quelque part sur la carte. Combien de blocs le taxi doit-il parcourir pour l\u2019atteindre ?',
+        'Imagine you are a taxi driver in Manhattan, New York City. You cannot drive diagonally through buildings — you must follow the streets! The distance a taxi drives is called the Manhattan distance.': 'Imagine que tu es chauffeur de taxi à Manhattan, à New York. Impossible de couper à travers les bâtiments : il faut suivre les rues ! La distance parcourue par le taxi s\u2019appelle la distance de Manhattan.',
+        'What is the Manhattan distance between (0, 0) and (3, 4)?': 'Quelle est la distance de Manhattan entre (0, 0) et (3, 4) ?',
+        'What is the Manhattan distance between (1, 2) and (4, 6)?': 'Quelle est la distance de Manhattan entre (1, 2) et (4, 6) ?',
+        'What is the Manhattan distance between (2, 5) and (8, 1)?': 'Quelle est la distance de Manhattan entre (2, 5) et (8, 1) ?',
+        'A taxi drives 2 blocks east, then 5 blocks north. What is the Manhattan distance it travelled?': 'Un taxi roule 2 blocs vers l\u2019est, puis 5 blocs vers le nord. Quelle distance de Manhattan a-t-il parcourue ?',
+        'Those little bars | | mean absolute value: how far apart the numbers are, ignoring direction. It is never negative!': 'Ces petites barres | | signifient valeur absolue : la distance entre les nombres, sans tenir compte du sens. Ce n\u2019est jamais négatif !',
+        'Move the sliders to place the taxi (blue) and the passenger (green). Watch the taxi\u2019s L-shaped route and the block count change!': 'Bouge les curseurs pour placer le taxi (bleu) et le passager (vert). Regarde le trajet en L du taxi et le nombre de blocs changer !',
+        'A circle with radius 3 has a diameter of 6 and a circumference of about 18.85!': 'Un cercle de rayon 3 a un diamètre de 6 et une circonférence d\u2019environ 18,85 !',
+
+        /* Tesseract page */
+        'Building Up Dimensions': 'Construire les dimensions',
+        'How to Imagine a Tesseract': 'Comment imaginer un tésséract',
+        'Tesseract by the Numbers': 'Le tésséract en chiffres',
+        'Spinning Tesseract': 'Le tésséract qui tourne',
+        'Count the Parts!': 'Compte les éléments !',
+        'Vertices (16)': 'Sommets (16)',
+        'Edges (32)': 'Arêtes (32)',
+        'Faces (24)': 'Faces (24)',
+        'Cells (8)': 'Cellules (8)',
+
+        /* Other topic headings */
+        'What Are Powers?': 'Que sont les puissances ?',
+        'What Is Tetration?': 'Qu\u2019est-ce que la tétration ?',
+        'What Is Pentation?': 'Qu\u2019est-ce que la pentation ?',
+        'What Is Hexation?': 'Qu\u2019est-ce que l\u2019hexation ?',
+        'Focus: LOG(80)': 'Au cœur : LOG(80)',
+        'Factorials from 2! to 10!': 'Les factorielles de 2! à 10!',
+        'Example': 'Exemple',
+
+        /* Test page */
+        'Mixed Test': 'Test mixte',
+        '17 questions covering every topic. A brand-new random set is generated on every attempt, and no explanations are shown.': '17 questions couvrent tous les sujets. Une nouvelle série aléatoire est générée à chaque tentative, sans explication.',
+        'Test Complete': 'Test terminé',
+        'Test History': 'Historique des tests',
+        'No attempts recorded yet.': 'Aucune tentative enregistrée pour le moment.',
+        'Enter a number to answer.': 'Entrez un nombre pour répondre.',
+
+        /* Standalone games */
+        '🥧 Pi Explorer': '🥧 Explorateur Pi',
+        'Explore π': 'Explorer π',
+        'Quiz Challenge': 'Défi quiz',
+        'Estimation Game': 'Jeu d\u2019estimation',
+        'Best streak': 'Meilleure série',
+        'Check!': 'Vérifier !',
+        'New circle 🎲': 'Nouveau cercle 🎲',
+        'New Passenger': 'Nouveau passager',
+        '1. The Big Idea: Keep It Balanced': '1. L\u2019idée clé : garder l\u2019équilibre',
+        '2. Equations with + and −': '2. Équations avec + et −',
+        '3. Level Up: x² and x³': '3. Niveau supérieur : x² et x³',
+        '4. Practice Machine': '4. Machine à exercices',
+        '5. Quick Quiz': '5. Mini-quiz',
+        'Score: 0 / 6': 'Score : 0 / 6'
+    };
+
+    /* Prefix matches for labels with live numbers after them */
+    var FR_PREFIX = {
+        'Streak:': 'Série :',
+        'Score:': 'Score :',
+        'Correct:': 'Correct :',
+        'Memory score:': 'Score mémoire :',
+        'Houses lit:': 'Maisons allumées :',
+        'Found:': 'Trouvés :',
+        'Matches:': 'Paires :',
+        'Parts explored:': 'Parties explorées :',
+        'Matches: ': 'Paires : ',
+        'Question': 'Question'
+    };
+
+    /* Placeholders (input hints) */
+    var FR_PLACEHOLDER = {
+        'Enter your answer': 'Entrez votre réponse',
+        'How many blocks?': 'Combien de blocs ?',
+        'Mass in kg': 'Masse en kg',
+        'Your answer': 'Ta réponse',
+        'Your estimate…': 'Ton estimation…',
+        'Enter side length': 'Entrez la longueur du côté',
+        'Type an expression…': 'Tape une expression…'
+    };
+
+    /* Page titles */
+    var FR_TITLE = {
+        'IQ Math — Pi & Circles': 'IQ Math — Pi et cercles',
+        'IQ Math — Manhattan Distance': 'IQ Math — Distance de Manhattan',
+        'Finding Numbers — Solving for x: Simple Equations': 'Trouver les nombres — résoudre x : équations simples',
+        'Pi Explorer — Circle Challenge': 'Explorateur Pi — le défi des cercles',
+        'Beltmatic: Factorial Factory': 'Beltmatic : l\u2019usine à factorielles'
+    };
+
+    /* ---------- original text storage for perfect restoration ---------- */
+    var originals = new Map(); // Text node -> original string, Element -> {attr, value}
+
+    /* ---------- styles + floating button ---------- */
     var style = document.createElement('style');
     style.textContent =
         '#iq-translate-widget{position:fixed;bottom:18px;right:18px;z-index:99999;}' +
         '.iq-translate-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:none;cursor:pointer;' +
         'border-radius:50px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;font-size:0.95rem;' +
         'box-shadow:0 4px 14px rgba(0,0,0,0.25);transition:transform .2s;font-family:inherit;}' +
-        '.iq-translate-btn:hover{transform:translateY(-2px);}' +
-        /* Keep the widget container technically rendered but out of sight. */
-        '#iq-google-translate{position:absolute;top:-9999px;left:-9999px;width:200px;height:30px;overflow:hidden;}' +
-        /* Hide Google's top banner and stop it from pushing the page down. */
-        '.goog-te-banner-frame{display:none !important;}' +
-        '.skiptranslate{top:0 !important;}' +
-        'body{top:0 !important;}';
+        '.iq-translate-btn:hover{transform:translateY(-2px);}';
     document.head.appendChild(style);
 
-    /* ---------- initial guess from the translation cookie ---------- */
-    function readGoogTrans() {
-        var match = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
-        return match ? decodeURIComponent(match[1]) : '';
-    }
-    isFrench = readGoogTrans().indexOf('/fr') !== -1;
-
-    /* ---------- widget host div (must exist before the element script runs) ---------- */
-    var host = document.createElement('div');
-    host.id = 'iq-google-translate';
-    document.body.appendChild(host);
-
-    /* ---------- the floating button ---------- */
     var widget = document.createElement('div');
     widget.id = 'iq-translate-widget';
     var button = document.createElement('button');
@@ -47,107 +259,143 @@
     document.body.appendChild(widget);
 
     function updateButton() {
-        if (isFrench) {
-            button.textContent = '🇬🇧 English';
-        } else {
-            button.textContent = '🇫🇷 Français';
-        }
+        button.textContent = currentLang === 'fr' ? '🇬🇧 English' : '🇫🇷 Français';
     }
     updateButton();
 
-    /* ---------- language switching ---------- */
-    function findCombo() {
-        return document.querySelector('select.goog-te-combo');
+    /* ---------- the translator ---------- */
+    function isOurWidget(node) {
+        var parent = node.parentElement;
+        return !!parent && !!parent.closest('#iq-translate-widget');
     }
 
-    /* Once the widget is up, trust the real combo state over the cookie guess. */
-    function syncLabelWithWidget(tries) {
-        setTimeout(function () {
-            var combo = findCombo();
-            if (combo) {
-                isFrench = combo.value === 'fr';
-                updateButton();
-            } else if (tries > 0) {
-                syncLabelWithWidget(tries - 1);
-            }
-        }, 500);
-    }
-    syncLabelWithWidget(6);
+    function translateTextNode(node) {
+        if (isOurWidget(node) || originals.has(node)) return;
+        var raw = node.nodeValue;
+        var key = raw.trim();
+        if (!key) return;
 
-    function switchToFrench() {
-        var tries = 0;
-        (function attempt() {
-            var combo = findCombo();
-            if (combo) {
-                combo.value = 'fr';
-                combo.dispatchEvent(new Event('change'));
-                isFrench = true;
-                updateButton();
+        if (FR[key]) {
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, FR[key]);
+            return;
+        }
+
+        for (var en in FR_PREFIX) {
+            if (key.startsWith(en)) {
+                originals.set(node, raw);
+                node.nodeValue = raw.replace(en, FR_PREFIX[en]);
                 return;
             }
-            tries++;
-            if (tries > 10) {
-                button.textContent = '🇫🇷 Translation unavailable';
-                alert('Translation needs an internet connection. Please connect and try again.');
-                setTimeout(updateButton, 2500);
-                return;
-            }
-            setTimeout(attempt, 300);
-        })();
+        }
     }
 
-    function switchToEnglish() {
-        // Expire the cookie so the next load renders the original English page.
-        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
-        window.location.reload();
+    function translatePlaceholders(root) {
+        if (!root.querySelectorAll) return;
+        root.querySelectorAll('[placeholder]').forEach(function (el) {
+            if (isOurWidget(el) || originals.has(el)) return;
+            var value = el.getAttribute('placeholder');
+            if (FR_PLACEHOLDER[value]) {
+                originals.set(el, { attr: 'placeholder', value: value });
+                el.setAttribute('placeholder', FR_PLACEHOLDER[value]);
+            }
+        });
+    }
+
+    function translateTree(root) {
+        if (!root) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        while (walker.nextNode()) {
+            translateTextNode(walker.currentNode);
+        }
+        translatePlaceholders(root);
+    }
+
+    function translateTitle() {
+        if (!originals.has(document.head)) {
+            originals.set(document.head, { attr: 'title', value: document.title });
+        }
+        if (FR_TITLE[document.title]) {
+            document.title = FR_TITLE[document.title];
+        }
+    }
+
+    function restoreTitle() {
+        var stored = originals.get(document.head);
+        if (stored && stored.attr === 'title') {
+            document.title = stored.value;
+        }
+    }
+
+    /* ---------- live observer: keeps dynamic game content translated ---------- */
+    var observer = null;
+    var pending = false;
+
+    function translateNewNodes() {
+        pending = false;
+        translateTree(document.body);
+        translateTitle();
+    }
+
+    function startObserver() {
+        if (observer || !window.MutationObserver) return;
+        observer = new MutationObserver(function () {
+            if (currentLang !== 'fr' || pending) return;
+            pending = true;
+            setTimeout(translateNewNodes, 60);
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+
+    function stopObserver() {
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+    }
+
+    /* ---------- switch languages ---------- */
+    function translatePage() {
+        translateTree(document.body);
+        translateTitle();
+        startObserver();
+    }
+
+    function restorePage() {
+        stopObserver();
+        originals.forEach(function (original, node) {
+            if (!node.isConnected) return;
+            if (typeof original === 'string') {
+                node.nodeValue = original;
+            } else if (original.attr === 'placeholder') {
+                node.setAttribute('placeholder', original.value);
+            }
+        });
+        originals.clear();
+        restoreTitle();
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        try {
+            localStorage.setItem(LANG_KEY, lang);
+        } catch (error) {
+            /* private mode: the choice lasts for this visit */
+        }
+        if (lang === 'fr') {
+            translatePage();
+        } else {
+            restorePage();
+        }
+        updateButton();
     }
 
     button.addEventListener('click', function () {
-        // Decide from the live combo when possible. If the widget is not
-        // ready yet, wait for it rather than trusting the cookie guess,
-        // so an early click can never go the wrong way.
-        var tries = 0;
-        (function decide() {
-            var combo = findCombo();
-            if (combo) {
-                if (combo.value === 'fr') {
-                    switchToEnglish();
-                } else {
-                    switchToFrench();
-                }
-                return;
-            }
-            tries++;
-            if (tries > 10) {
-                // No widget at all (most likely offline).
-                if (isFrench) {
-                    switchToEnglish();
-                } else {
-                    button.textContent = '🇫🇷 Translation unavailable';
-                    alert('Translation needs an internet connection. Please connect and try again.');
-                    setTimeout(updateButton, 2500);
-                }
-                return;
-            }
-            setTimeout(decide, 300);
-        })();
+        setLanguage(currentLang === 'fr' ? 'en' : 'fr');
     });
 
-    /* ---------- load the Google Translate widget ---------- */
-    window.googleTranslateElementInit = function () {
-        try {
-            new window.google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'fr',
-                autoDisplay: false
-            }, 'iq-google-translate');
-        } catch (error) {
-            // Widget failed to build; the button shows the offline message on click.
-        }
-    };
-
-    var script = document.createElement('script');
-    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    script.async = true;
-    document.head.appendChild(script);
+    /* ---------- boot: apply the saved language ---------- */
+    if (currentLang === 'fr') {
+        translatePage();
+    }
 })();
