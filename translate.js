@@ -269,7 +269,16 @@
         'What is log(80) rounded to 1 decimal place?': 'Quelle est la valeur de log(80) arrondie à 1 décimale ?',
         'What is log(5000) rounded to 2 decimal places?': 'Quelle est la valeur de log(5000) arrondie à 2 décimales ?',
         'What is log(2) rounded to 2 decimal places?': 'Quelle est la valeur de log(2) arrondie à 2 décimales ?',
-        'What is log(7) rounded to 2 decimal places?': 'Quelle est la valeur de log(7) arrondie à 2 décimales ?'
+        'What is log(7) rounded to 2 decimal places?': 'Quelle est la valeur de log(7) arrondie à 2 décimales ?',
+
+        /* Daily challenge */
+        'Daily Challenge': 'Défi du jour',
+        'One fresh question every day. Get it right to keep your streak alive.': 'Une question nouvelle chaque jour. Trouve-la pour garder ta série vivante.',
+        'Check Answer': 'Vérifier la réponse',
+        '✅ Correct! Streak saved.': '✅ Correct ! Série sauvegardée.',
+        '✅ Correct! Streak saved. 🛡️ Shield used — streak saved!': '✅ Correct ! Série sauvegardée. 🛡️ Bouclier utilisé — série sauvegardée !',
+        '✅ Correct! Streak saved. 🛡️ Shield earned!': '✅ Correct ! Série sauvegardée. 🛡️ Bouclier gagné !',
+        '❌ Not quite — try again.': '❌ Pas tout à fait — réessaie.'
     };
 
     /* Prefix matches for labels with live numbers after them */
@@ -367,6 +376,58 @@
             (!!parent.closest('#iq-translate-widget') || !!parent.closest('.nav-translate'));
     }
 
+    /* Special cases the dictionary cannot cover: live dates, weekday
+     * letters and counters with changing numbers. */
+    function translateSpecial(node, raw, key) {
+        var parent = node.parentElement;
+        if (!parent) return false;
+
+        /* Daily challenge: the date line — render it in French with Intl. */
+        if (parent.closest('.daily-date')) {
+            originals.set(node, raw);
+            try {
+                node.nodeValue = new Date().toLocaleDateString('fr-FR', { weekday: 'long', month: 'long', day: 'numeric' });
+            } catch (error) {
+                node.nodeValue = raw;
+            }
+            return true;
+        }
+
+        /* Daily challenge: week strip letters — each dot keeps its date in
+         * the title attribute, so the French weekday letter is exact. */
+        var dayDot = parent.closest('.daily-day');
+        if (dayDot && dayDot.title && parent.tagName === 'SMALL') {
+            originals.set(node, raw);
+            try {
+                var dotDate = new Date(dayDot.title + 'T12:00:00');
+                node.nodeValue = dotDate.toLocaleDateString('fr-FR', { weekday: 'narrow' });
+            } catch (error) {
+                node.nodeValue = raw;
+            }
+            return true;
+        }
+
+        /* 🔥 N day streak */
+        var streak = key.match(/^🔥 (\d+) day streak$/);
+        if (streak) {
+            var n = parseInt(streak[1], 10);
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, '🔥 ' + n + (n > 1 ? ' jours de série' : ' jour de série'));
+            return true;
+        }
+
+        /* 🛡️ N shield(s) */
+        var shield = key.match(/^🛡️ (\d+) shields?$/);
+        if (shield) {
+            var c = parseInt(shield[1], 10);
+            originals.set(node, raw);
+            node.nodeValue = raw.replace(key, '🛡️ ' + c + (c > 1 ? ' boucliers' : ' bouclier'));
+            return true;
+        }
+
+        return false;
+    }
+
     function translateTextNode(node) {
         if (isOurWidget(node) || originals.has(node)) return;
         var raw = node.nodeValue;
@@ -376,6 +437,10 @@
         if (FR[key]) {
             originals.set(node, raw);
             node.nodeValue = raw.replace(key, FR[key]);
+            return;
+        }
+
+        if (translateSpecial(node, raw, key)) {
             return;
         }
 
