@@ -213,7 +213,63 @@
         '3. Level Up: x² and x³': '3. Niveau supérieur : x² et x³',
         '4. Practice Machine': '4. Machine à exercices',
         '5. Quick Quiz': '5. Mini-quiz',
-        'Score: 0 / 6': 'Score : 0 / 6'
+        'Score: 0 / 6': 'Score : 0 / 6',
+
+        /* Test page: difficulty tiers */
+        'Difficulty:': 'Difficulté :',
+        'Explorer': 'Explorateur',
+        'Challenge': 'Défi',
+        'Master': 'Maître',
+        'Explorer difficulty': 'Difficulté : Explorateur',
+        'Challenge difficulty': 'Difficulté : Défi',
+        'Master difficulty': 'Difficulté : Maître',
+
+        /* Calculation box */
+        '🧮 Calculation Box': '🧮 Boîte de calcul',
+        'A big workspace for your math. Type an expression or tap the buttons, then press Calculate.': 'Un grand espace pour tes maths. Tape une expression ou appuie sur les boutons, puis presse Calculer.',
+        'Calculate': 'Calculer',
+        'Clear': 'Effacer',
+
+        /* Tiered test questions: E=mc² */
+        'In E = mc², what is the exponent on c?': 'Dans E = mc², quel est l\u2019exposant de c ?',
+
+        /* Tiered test questions: Pi & Circles */
+        'What is pi rounded to 2 decimal places?': 'Quelle est la valeur de pi arrondie à 2 décimales ?',
+        'What is pi rounded to 3 decimal places?': 'Quelle est la valeur de pi arrondie à 3 décimales ?',
+        'Using π ≈ 3.14, what is the circumference of a circle with radius 2, rounded to the nearest whole number?': 'Avec π ≈ 3,14, quelle est la circonférence d\u2019un cercle de rayon 2, arrondie à l\u2019entier le plus proche ?',
+        'Using π ≈ 3.14, what is the circumference of a circle with radius 5, rounded to the nearest whole number?': 'Avec π ≈ 3,14, quelle est la circonférence d\u2019un cercle de rayon 5, arrondie à l\u2019entier le plus proche ?',
+        'How many digits after the decimal are in 3.14?': 'Combien y a-t-il de chiffres après la virgule dans 3,14 ?',
+        'How many digits after the decimal are in 3.14159?': 'Combien y a-t-il de chiffres après la virgule dans 3,14159 ?',
+
+        /* Tiered test questions: Tesseract */
+        'How many vertices does a tesseract have?': 'Combien de sommets a un tésséract ?',
+        'How many edges does a tesseract have?': 'Combien d\u2019arêtes a un tésséract ?',
+        'How many square faces does a tesseract have?': 'Combien de faces carrées a un tésséract ?',
+        'How many cubic cells does a tesseract have?': 'Combien de cellules cubiques a un tésséract ?',
+        'How many cubic cells meet at each vertex?': 'Combien de cellules cubiques se rencontrent à chaque sommet ?',
+
+        /* Tiered test questions: Finding Numbers */
+        'If x + 5 = 7, what is x?': 'Si x + 5 = 7, que vaut x ?',
+        'If x − 3 = 4, what is x?': 'Si x − 3 = 4, que vaut x ?',
+        'If x + 9 = 15, what is x?': 'Si x + 9 = 15, que vaut x ?',
+        'If x² = 36, what is the positive value of x?': 'Si x² = 36, quelle est la valeur positive de x ?',
+        'If x³ = 27, what is x?': 'Si x³ = 27, que vaut x ?',
+        'If 3x = 21, what is x?': 'Si 3x = 21, que vaut x ?',
+        'If x + 17 = 42, what is x?': 'Si x + 17 = 42, que vaut x ?',
+        'If x² = 144, what is the positive value of x?': 'Si x² = 144, quelle est la valeur positive de x ?',
+        'If x³ = 125, what is x?': 'Si x³ = 125, que vaut x ?',
+        'If 2x + 3 = 11, what is x?': 'Si 2x + 3 = 11, que vaut x ?',
+
+        /* Tiered test questions: Manhattan Distance */
+        'What is the Manhattan distance between (7, 12) and (3, 20)?': 'Quelle est la distance de Manhattan entre (7, 12) et (3, 20) ?',
+        'What is the Manhattan distance between (9, 2) and (4, 15)?': 'Quelle est la distance de Manhattan entre (9, 2) et (4, 15) ?',
+        'Manhattan distance = ?': 'Distance de Manhattan = ?',
+
+        /* Tiered test questions: Logarithms */
+        'What is log(80) rounded to 1 decimal place?': 'Quelle est la valeur de log(80) arrondie à 1 décimale ?',
+        'What is log(5000) rounded to 2 decimal places?': 'Quelle est la valeur de log(5000) arrondie à 2 décimales ?',
+        'What is log(2) rounded to 2 decimal places?': 'Quelle est la valeur de log(2) arrondie à 2 décimales ?',
+        'What is log(7) rounded to 2 decimal places?': 'Quelle est la valeur de log(7) arrondie à 2 décimales ?'
     };
 
     /* Prefix matches for labels with live numbers after them */
@@ -229,7 +285,10 @@
         'Question 2 of 3:': 'Question 2 sur 3 :',
         '✅ Correct!': '✅ Correct !',
         '❌ Not quite.': '❌ Pas tout à fait.',
-        '✅ Perfect!': '✅ Parfait !'
+        '✅ Perfect!': '✅ Parfait !',
+        /* Generator question lead-ins */
+        'Calculate': 'Calcule',
+        'What is': 'Quelle est la valeur de'
     };
 
     /* Placeholders (input hints) */
@@ -240,7 +299,8 @@
         'Your answer': 'Ta réponse',
         'Your estimate…': 'Ton estimation…',
         'Enter side length': 'Entrez la longueur du côté',
-        'Type an expression…': 'Tape une expression…'
+        'Type an expression…': 'Tape une expression…',
+        'Example: sqrt(144) + 5! * 2': 'Exemple : sqrt(144) + 5! * 2'
     };
 
     /* Page titles */
