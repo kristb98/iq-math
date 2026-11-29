@@ -315,23 +315,45 @@
     /* ---------- original text storage for perfect restoration ---------- */
     var originals = new Map(); // Text node -> original string, Element -> {attr, value}
 
-    /* ---------- styles + floating button ---------- */
+    /* ---------- styles + the toggle (navbar bar, floating fallback) ---------- */
     var style = document.createElement('style');
     style.textContent =
         '#iq-translate-widget{position:fixed;bottom:18px;right:18px;z-index:99999;}' +
         '.iq-translate-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:none;cursor:pointer;' +
         'border-radius:50px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:800;font-size:0.95rem;' +
         'box-shadow:0 4px 14px rgba(0,0,0,0.25);transition:transform .2s;font-family:inherit;}' +
-        '.iq-translate-btn:hover{transform:translateY(-2px);}';
+        '.iq-translate-btn:hover{transform:translateY(-2px);}' +
+        /* Toggle inside the top bar, next to Home and Test. */
+        '.nav-translate{display:flex;align-items:center;}' +
+        '.nav-translate-btn{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);' +
+        'border-radius:50px;color:#fff;cursor:pointer;font-family:inherit;font-size:0.9rem;font-weight:800;' +
+        'padding:5px 14px;transition:background .2s;white-space:nowrap;}' +
+        '.nav-translate-btn:hover{background:rgba(255,255,255,0.32);}';
     document.head.appendChild(style);
 
-    var widget = document.createElement('div');
-    widget.id = 'iq-translate-widget';
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'iq-translate-btn';
-    widget.appendChild(button);
-    document.body.appendChild(widget);
+    var button = null;
+
+    /* Prefer the top bar: sit the toggle next to Home and Test. */
+    var navList = document.querySelector('.nav-links');
+    if (navList) {
+        var item = document.createElement('li');
+        item.className = 'nav-translate';
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'nav-translate-btn';
+        button.title = 'Français / English';
+        item.appendChild(button);
+        navList.appendChild(item);
+    } else {
+        /* Pages without the site bar (standalone games) keep the floating button. */
+        var widget = document.createElement('div');
+        widget.id = 'iq-translate-widget';
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'iq-translate-btn';
+        widget.appendChild(button);
+        document.body.appendChild(widget);
+    }
 
     function updateButton() {
         button.textContent = currentLang === 'fr' ? '🇬🇧 English' : '🇫🇷 Français';
@@ -341,7 +363,8 @@
     /* ---------- the translator ---------- */
     function isOurWidget(node) {
         var parent = node.parentElement;
-        return !!parent && !!parent.closest('#iq-translate-widget');
+        return !!parent &&
+            (!!parent.closest('#iq-translate-widget') || !!parent.closest('.nav-translate'));
     }
 
     function translateTextNode(node) {
